@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App_lover</title>
+<meta name="description" content="Small iPhone apps: ShadowMate, ReplayClip, Waverow, Choredown, Overnights and NoEquals.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://jumpei-apps.github.io/">
+<link rel="icon" href="home/img/mate.jpg">
+<meta property="og:title" content="App_lover">
+<meta property="og:description" content="I make small iPhone apps.">
+<meta property="og:url" content="https://jumpei-apps.github.io/">
+<meta property="og:image" content="https://jumpei-apps.github.io/home/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,900&family=Instrument+Sans:wght@500;700&display=swap">
+<style>
+:root { color-scheme: light; --ink: #15171c; --soft: #666b76; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fff; color: var(--ink); font: 500 17px/1.4 "Instrument Sans", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+header { position: relative; z-index: 1; height: 84px; display: flex; align-items: center; justify-content: space-between; }
+.brand { font-weight: 700; font-size: 19px; }
+.brand i { font-style: normal; animation: caret 1.2s steps(1) infinite; }
+@keyframes caret { 50% { opacity: .15; } }
+header a { color: inherit; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+.hero { --lift: 84px; --mid: 56.95%; position: relative; width: 100%; max-width: 1240px; height: calc(min(56vw, 520px) + 84px); margin: -84px auto 0; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero img { position: absolute; left: 0; top: calc(50% + var(--lift) / 2); width: 100%; height: auto; translate: 0 calc(-1 * var(--mid)); opacity: 0; pointer-events: none; will-change: transform; }
+.go img { opacity: 1; animation: drop .85s calc(var(--i) * .18s) both; }
+.go .shadow { animation: shade .7s .8s ease-in both; }
+@keyframes shade { from { opacity: 0; } }
+@keyframes drop {
+  0% { transform: translateY(-135%); animation-timing-function: cubic-bezier(.33, 0, .67, .33); }
+  58.8% { transform: none; animation-timing-function: ease-out; }
+  64% { transform: translateY(-2%) scale(1.05, .9); animation-timing-function: ease-out; }
+  79% { transform: translateY(-8.5%); animation-timing-function: ease-in; }
+  100% { transform: none; }
+}
+/* DROP */
+.hero .wave { transform-origin: 42.8% 69.2%; z-index: 2; } .hero .night { transform-origin: 67.5% 68.4%; z-index: 1; } .hero .mate { transform-origin: 19.5% 77.1%; z-index: 3; } .hero .replay { transform-origin: 43.0% 83.2%; z-index: 6; } .hero .chore { transform-origin: 86.2% 78.2%; z-index: 4; } .hero .calc { transform-origin: 64.3% 81.9%; z-index: 5; }
+@media (max-width: 574px) { .hero { --mid: 57.57%; } .hero .wave { transform-origin: 40.1% 62.2%; z-index: 1; } .hero .night { transform-origin: 73.6% 62.9%; z-index: 2; } .hero .mate { transform-origin: 25.3% 72.7%; z-index: 3; } .hero .replay { transform-origin: 59.0% 78.8%; z-index: 5; } .hero .chore { transform-origin: 79.3% 73.6%; z-index: 4; } .hero .calc { transform-origin: 45.0% 86.3%; z-index: 6; } }
+#hero { opacity: 0; touch-action: pan-y; } .ready #hero { opacity: 1; } .ready .hero img { visibility: hidden; }
+h1 { margin: 28px 0 88px; text-align: center; font: 900 clamp(32px, 4.6vw, 58px)/1.02 "Anybody", "Arial Black", sans-serif; font-stretch: 112%; letter-spacing: -.02em; text-wrap: balance; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 36px; margin: 0; padding: 0; list-style: none; }
+.app { display: block; color: inherit; text-decoration: none; border-radius: 40px; }
+.app:focus-visible { outline: 3px solid var(--ink); outline-offset: 8px; }
+.tile { position: relative; display: block; aspect-ratio: 1; border-radius: 22.5%; background: var(--bg); overflow: hidden; transition: transform .3s cubic-bezier(.3, 1.5, .5, 1); }
+.app:hover .tile { transform: translateY(-4px); } .app:active .tile { transform: scale(.97); }
+.tile canvas, .tile img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tile canvas { opacity: 0; } .live .tile canvas { opacity: 1; } .live .tile img { display: none; }
+.app b { display: block; margin-top: 18px; font-size: 21px; font-weight: 700; letter-spacing: -.01em; text-align: center; }
+.app span.line { display: block; margin: 4px auto 0; max-width: 17em; color: var(--soft); text-align: center; text-wrap: balance; }
+main { padding-bottom: 96px; }
+@media (max-width: 760px) {
+  .wrap { padding: 0 20px; } header { height: 64px; }
+  .hero { --lift: 64px; height: calc(min(92vw, 460px) + 64px); margin-top: -64px; }
+  h1 { margin: 12px 0 48px; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 34px 16px; }
+  .app b { font-size: 18px; margin-top: 12px; } .app span.line { font-size: 15px; line-height: 1.32; }
+  main { padding-bottom: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <span class="brand">App<i>_</i>lover</span>
+  <a href="https://apps.apple.com/us/developer/id6818703253">App Store</a>
+</header>
+<main>
+  <div class="hero" aria-hidden="true">
+    <picture><source media="(max-width: 574px)" srcset="home/img/drop-phone-shadow.webp"><img class="shadow" style="--i:-1" src="home/img/drop-shadow.webp" alt=""></picture>
+    <picture><source media="(max-width: 574px)" srcset="home/img/drop-phone-wave.webp"><img class="wave" style="--i:0" src="home/img/drop-wave.webp" alt=""></picture>
+    <picture><source media="(max-width: 574px)" srcset="home/img/drop-phone-night.webp"><img class="night" style="--i:1" src="home/img/drop-night.webp" alt=""></picture>
+    <picture><source media="(max-width: 574px)" srcset="home/img/drop-phone-mate.webp"><img class="mate" style="--i:2" src="home/img/drop-mate.webp" alt=""></picture>
+    <picture><source media="(max-width: 574px)" srcset="home/img/drop-phone-replay.webp"><img class="replay" style="--i:3" src="home/img/drop-replay.webp" alt=""></picture>
+    <picture><source media="(max-width: 574px)" srcset="home/img/drop-phone-chore.webp"><img class="chore" style="--i:4" src="home/img/drop-chore.webp" alt=""></picture>
+    <picture><source media="(max-width: 574px)" srcset="home/img/drop-phone-calc.webp"><img class="calc" style="--i:5" src="home/img/drop-calc.webp" alt=""></picture>
+    <canvas id="hero"></canvas>
+  </div>
+  <script>
+  // 6 枚がそろったら上から落とす。落ち終わったら、同じ姿の動く立体に替わる（toys.js が dropped を待つ）
+  { const h = document.querySelector('.hero');
+    window.dropped = Promise.race([Promise.all([...h.querySelectorAll('img')].map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 5000))])
+      .then(() => { h.classList.add('go'); return Promise.all(h.getAnimations({ subtree: true }).map(a => a.finished)); }).catch(() => {}); }
+  </script>
+  <div class="wrap">
+    <h1>I make small iPhone apps.</h1>
+    <ul class="grid">
+      <li><a class="app" data-toy="mate" style="--bg:#ffe6d6" href="https://apps.apple.com/app/apple-store/id6838230198?pt=129553935&ct=applover&mt=8"><span class="tile"><img src="home/img/mate.webp" alt=""><canvas aria-hidden="true"></canvas></span><b>ShadowMate</b><span class="line">Copy native speech, one sentence at a time.</span></a></li>
+      <li><a class="app" data-toy="replay" style="--bg:#d9f7ec" href="https://apps.apple.com/app/apple-store/id6819879439?pt=129553935&ct=applover&mt=8"><span class="tile"><img src="home/img/replay.webp" alt=""><canvas aria-hidden="true"></canvas></span><b>ReplayClip</b><span class="line">Turn around and watch the move you just did.</span></a></li>
+      <li><a class="app" data-toy="wave" style="--bg:#eae4fb" href="https://apps.apple.com/app/apple-store/id6844845463?pt=129553935&ct=applover&mt=8"><span class="tile"><img src="home/img/wave.webp" alt=""><canvas aria-hidden="true"></canvas></span><b>Waverow</b><span class="line">Slow a song down and loop the hard part.</span></a></li>
+      <li><a class="app" data-toy="chore" style="--bg:#fff0c9" href="https://apps.apple.com/app/apple-store/id6846169374?pt=129553935&ct=applover&mt=8"><span class="tile"><img src="home/img/chore.webp" alt=""><canvas aria-hidden="true"></canvas></span><b>Choredown</b><span class="line">Bid on the chores nobody wants.</span></a></li>
+      <li><a class="app" data-toy="night" style="--bg:#dde3fb" href="https://apps.apple.com/app/apple-store/id6845620733?pt=129553935&ct=applover&mt=8"><span class="tile"><img src="home/img/night.webp" alt=""><canvas aria-hidden="true"></canvas></span><b>Overnights</b><span class="line">Count the nights your child stays with you.</span></a></li>
+      <li><a class="app" data-toy="calc" style="--bg:#e9ecef" href="https://apps.apple.com/app/apple-store/id6818703251?pt=129553935&ct=applover&mt=8"><span class="tile"><img src="home/img/calc.webp" alt=""><canvas aria-hidden="true"></canvas></span><b>NoEquals</b><span class="line">Say the math and see the answer.</span></a></li>
+    </ul>
+  </div>
+</main>
+<script>
+// どこから来たかを App Store の計測に分ける: /?from=x なら ct=apploverx
+{ const f = new URLSearchParams(location.search).get('from'); if (/^[a-z]{1,12}$/.test(f)) for (const a of document.querySelectorAll('.app')) a.href = a.href.replace('ct=applover', 'ct=applover' + f); }
+</script>
+<script src="home/toys.min.js" defer></script>
+</body>
+</html>
