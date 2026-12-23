@@ -59,6 +59,7 @@ main { padding-bottom: 96px; }
   .hero { --lift: 64px; height: calc(min(92vw, 460px) + 64px); margin-top: -64px; }
   h1 { margin: 12px 0 48px; }
   .grid { grid-template-columns: repeat(2, 1fr); gap: 34px 16px; }
+  .grid li:nth-child(n+3) { order: 2; } .grid li:nth-child(n+5) { order: 1; } /* 2 段目は Overnights と NoEquals */
   .app b { font-size: 18px; margin-top: 12px; } .app span.line { font-size: 15px; line-height: 1.32; }
   main { padding-bottom: 56px; }
 }
